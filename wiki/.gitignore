@@ -1,0 +1,4 @@
+# Wiki-specific gitignore
+.DS_Store
+*.swp
+*~
