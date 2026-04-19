@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Sources - LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="sources-page">
+    <h1 class="mb-4">Source Management</h1>
+    
+    <!-- Upload Section -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Upload New Source</h2>
+        </div>
+        <form method="POST" enctype="multipart/form-data" id="upload-form">
+            <div class="form-group">
+                <label class="form-label">Source Type</label>
+                <select name="type" class="form-select" required>
+                    <option value="article">Article</option>
+                    <option value="paper">Research Paper</option>
+                    <option value="data">Data File</option>
+                    <option value="asset">Asset (Image, etc.)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">File</label>
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag and drop a file here, or click to select</p>
+                    <p class="text-secondary mt-1">Supported: MD, TXT, PDF, CSV, PNG, JPG, DOC, DOCX (max 50MB)</p>
+                    <input type="file" name="file" id="file-input" style="display: none;" required>
+                </div>
+                <div id="file-name" class="mt-2" style="display: none;">
+                    <strong>Selected:</strong> <span id="selected-file"></span>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Upload Source</button>
+        </form>
+    </div>
+    
+    <!-- Sources List -->
+    <div class="card">
+        <div class="card-header flex-between">
+            <h2 class="card-title">Existing Sources</h2>
+            <span class="text-secondary">{{ sources|length }} source(s)</span>
+        </div>
+        
+        {% if sources %}
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Size</th>
+                        <th>Modified</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for source in sources %}
+                    <tr>
+                        <td><strong>{{ source.name }}</strong></td>
+                        <td><span class="badge badge-{{ source.type }}">{{ source.type|title }}</span></td>
+                        <td>{{ (source.size / 1024)|round(1) }} KB</td>
+                        <td>{{ source.modified }}</td>
+                        <td>
+                            <button class="btn btn-primary btn-small" onclick="showIngestPrompt('{{ source.name }}')">
+                                Ingest
+                            </button>
+                            <form method="POST" action="{{ url_for('delete_source', source_name=source.path) }}" style="display: inline;" onsubmit="return confirm('Delete this source?');">
+                                <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-center">No sources yet. Upload your first document above!</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Ingest Prompt Modal -->
+<div id="ingest-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Ingest Prompt for: <span id="modal-source-name"></span></h2>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="mb-2">Copy this prompt to your LLM agent (Claude, ChatGPT, etc.):</p>
+            <div class="prompt-display" id="prompt-text"></div>
+            <button class="btn btn-primary" onclick="copyPrompt()">
+                📋 Copy to Clipboard
+            </button>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// File upload handling
+const uploadArea = document.getElementById('upload-area');
+const fileInput = document.getElementById('file-input');
+const fileName = document.getElementById('file-name');
+const selectedFile = document.getElementById('selected-file');
+
+uploadArea.addEventListener('click', () => fileInput.click());
+
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+});
+
+uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        fileInput.files = files;
+        updateFileName(files[0].name);
+    }
+});
+
+fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+        updateFileName(fileInput.files[0].name);
+    }
+});
+
+function updateFileName(name) {
+    selectedFile.textContent = name;
+    fileName.style.display = 'block';
+}
+
+// Modal handling
+let currentPrompt = '';
+
+function showIngestPrompt(sourceName) {
+    fetch(`/sources/${encodeURIComponent(sourceName)}/ingest`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('modal-source-name').textContent = sourceName;
+            document.getElementById('prompt-text').textContent = data.prompt;
+            currentPrompt = data.prompt;
+            document.getElementById('ingest-modal').classList.add('active');
+        });
+}
+
+function closeModal() {
+    document.getElementById('ingest-modal').classList.remove('active');
+}
+
+function copyPrompt() {
+    navigator.clipboard.writeText(currentPrompt).then(() => {
+        alert('Prompt copied to clipboard!');
+    });
+}
+
+// Close modal on outside click
+document.getElementById('ingest-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'ingest-modal') {
+        closeModal();
+    }
+});
+</script>
+{% endblock %}

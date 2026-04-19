@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Setup - Gemini LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="setup-page">
+    <div class="setup-card">
+        <h1>🔑 Setup Gemini API</h1>
+        <p class="subtitle">Get your free API key from Google AI Studio</p>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Go to Google AI Studio</h3>
+                    <p>Visit <a href="https://aistudio.google.com/" target="_blank">https://aistudio.google.com/</a></p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Sign In</h3>
+                    <p>Sign in with your Google account (or create one)</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Get API Key</h3>
+                    <p>Click "Get API key" in the left sidebar, then "Create API key"</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Copy & Paste</h3>
+                    <p>Copy your API key and paste it below</p>
+                </div>
+            </div>
+        </div>
+        
+        <form method="POST" class="api-key-form">
+            <div class="form-group">
+                <label for="api_key" class="form-label">API Key</label>
+                <input 
+                    type="password" 
+                    id="api_key" 
+                    name="api_key" 
+                    class="form-input" 
+                    placeholder="AIzaSy..."
+                    required
+                >
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">
+                Test & Save API Key
+            </button>
+        </form>
+        
+        <div class="info-box">
+            <strong>ℹ️ Free Tier:</strong> Google Gemini offers 60 requests/minute and 1M tokens/day for free - perfect for personal wiki use!
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Query Wiki - LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="query-page">
+    <h1 class="mb-4">Query Wiki</h1>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Ask a Question</h2>
+        </div>
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label">Your Question</label>
+                <textarea name="question" class="form-textarea" rows="4" placeholder="e.g., What are the key differences between supervised and unsupervised learning?" required>{% if question %}{{ question }}{% endif %}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Generate Query Prompt</button>
+        </form>
+    </div>
+    
+    {% if prompt %}
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2 class="card-title">Generated Prompt</h2>
+        </div>
+        <p class="mb-2">Copy this prompt to your LLM agent (Claude, ChatGPT, etc.):</p>
+        <div class="prompt-display" id="query-prompt">{{ prompt }}</div>
+        <button class="btn btn-primary" onclick="copyPrompt()">
+            📋 Copy to Clipboard
+        </button>
+        
+        <div class="mt-3">
+            <h3 class="mb-2">How to use this prompt:</h3>
+            <ol>
+                <li>Open your LLM agent (Claude, ChatGPT, etc.)</li>
+                <li>Paste the prompt above</li>
+                <li>The LLM will search the wiki and synthesize an answer</li>
+                <li>If valuable insights are created, they'll be saved to wiki/analysis/</li>
+            </ol>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2 class="card-title">Query Workflow</h2>
+        </div>
+        <div class="workflow-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Read Index</h4>
+                    <p>The LLM reads wiki/index.md to find relevant pages</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Read Relevant Pages</h4>
+                    <p>Load and analyze the identified wiki pages</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Synthesize Answer</h4>
+                    <p>Combine information with citations from the wiki</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Create New Pages (Optional)</h4>
+                    <p>If valuable insights emerge, save them to wiki/analysis/</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h4>Log Query</h4>
+                    <p>Append entry to wiki/log.md for tracking</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyPrompt() {
+    const promptText = document.getElementById('query-prompt').textContent;
+    navigator.clipboard.writeText(promptText).then(() => {
+        alert('Prompt copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}

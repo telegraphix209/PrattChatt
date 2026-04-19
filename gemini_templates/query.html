@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Query - Gemini LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="query-page">
+    <h1>❓ Query Wiki</h1>
+    
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label for="question" class="form-label">Your Question</label>
+                <textarea id="question" name="question" class="form-textarea" rows="4" placeholder="e.g., What are the key differences between supervised and unsupervised learning?" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                🤖 Ask Gemini
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

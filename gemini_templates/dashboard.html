@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Gemini LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Dashboard</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.raw_sources }}</div>
+            <div class="stat-label">Raw Sources</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.wiki_pages }}</div>
+            <div class="stat-label">Wiki Pages</div>
+        </div>
+    </div>
+    
+    <div class="actions-grid">
+        <a href="{{ url_for('ingest') }}" class="action-card">
+            <div class="action-icon">📥</div>
+            <h3>Ingest Source</h3>
+            <p>Automatically process documents with Gemini</p>
+        </a>
+        <a href="{{ url_for('query') }}" class="action-card">
+            <div class="action-icon">❓</div>
+            <h3>Query Wiki</h3>
+            <p>Ask questions and get AI-powered answers</p>
+        </a>
+    </div>
+    
+    {% if sources %}
+    <div class="card">
+        <h2>Available Sources</h2>
+        <ul class="source-list">
+            {% for source in sources %}
+            <li>{{ source.name }} <span class="badge">{{ source.type }}</span></li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Query Result - Gemini LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="result-page">
+    <h1>💡 Answer</h1>
+    
+    <div class="card">
+        <h2>Question</h2>
+        <p class="question">{{ question }}</p>
+        
+        <h2>Answer</h2>
+        <div class="answer">
+            {{ answer|replace('\n', '<br>')|safe }}
+        </div>
+        
+        {% if citations %}
+        <h3>Citations</h3>
+        <ul>
+            {% for citation in citations %}
+            <li>📖 {{ citation }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        
+        <a href="{{ url_for('query') }}" class="btn btn-primary">Ask Another Question</a>
+    </div>
+</div>
+{% endblock %}

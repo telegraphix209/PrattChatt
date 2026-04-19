@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Ingest - Gemini LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="ingest-page">
+    <h1>📥 Ingest Source</h1>
+    
+    <div class="card">
+        <h2>Select a Source File</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label for="source_path" class="form-label">Source File</label>
+                <select id="source_path" name="source_path" class="form-select" required>
+                    <option value="">-- Select a source --</option>
+                    {% for source in sources %}
+                    <option value="{{ source.path }}">{{ source.name }} ({{ source.type }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                🤖 Ingest with Gemini
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

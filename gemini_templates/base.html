@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gemini LLM Wiki{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>🤖 Gemini Wiki</h1>
+                <p class="tagline">AI-Powered Knowledge Base</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">
+                    <a href="{{ url_for('dashboard') }}">
+                        <span class="icon">📊</span>
+                        <span class="text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item {% if request.path == '/ingest' %}active{% endif %}">
+                    <a href="{{ url_for('ingest') }}">
+                        <span class="icon">📥</span>
+                        <span class="text">Ingest</span>
+                    </a>
+                </li>
+                <li class="nav-item {% if request.path == '/query' %}active{% endif %}">
+                    <a href="{{ url_for('query') }}">
+                        <span class="icon">❓</span>
+                        <span class="text">Query</span>
+                    </a>
+                </li>
+                <li class="nav-item {% if request.path == '/settings' %}active{% endif %}">
+                    <a href="{{ url_for('settings') }}">
+                        <span class="icon">⚙️</span>
+                        <span class="text">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="api-status">
+                    <span class="status-indicator {% if get_api_key() %}connected{% else %}disconnected{% endif %}"></span>
+                    <span class="status-text">{% if get_api_key() %}Gemini Connected{% else %}Not Connected{% endif %}</span>
+                </div>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

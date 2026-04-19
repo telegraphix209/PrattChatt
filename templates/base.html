@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LLM Wiki{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 LLM Wiki</h1>
+                <p class="tagline">Knowledge Base Manager</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item {% if request.path == '/' %}active{% endif %}">
+                    <a href="{{ url_for('dashboard') }}">
+                        <span class="icon">📊</span>
+                        <span class="text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item {% if request.path == '/sources' %}active{% endif %}">
+                    <a href="{{ url_for('sources') }}">
+                        <span class="icon">📁</span>
+                        <span class="text">Sources</span>
+                    </a>
+                </li>
+                <li class="nav-item {% if request.path.startswith('/wiki') %}active{% endif %}">
+                    <a href="{{ url_for('wiki_browser') }}">
+                        <span class="icon">📖</span>
+                        <span class="text">Wiki</span>
+                    </a>
+                </li>
+                <li class="nav-item {% if request.path == '/query' %}active{% endif %}">
+                    <a href="{{ url_for('query') }}">
+                        <span class="icon">❓</span>
+                        <span class="text">Query</span>
+                    </a>
+                </li>
+                <li class="nav-item {% if request.path == '/lint' %}active{% endif %}">
+                    <a href="{{ url_for('lint') }}">
+                        <span class="icon">🔍</span>
+                        <span class="text">Lint Check</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <a href="https://github.com/karpathy" target="_blank" class="footer-link">
+                    Based on Karpathy's LLM Wiki
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Page Content -->
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

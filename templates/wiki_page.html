@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.frontmatter.get('title', page.filepath) }} - LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="wiki-page">
+    <div class="page-header mb-4">
+        <a href="{{ url_for('wiki_browser') }}" class="btn btn-secondary btn-small">← Back to Wiki</a>
+    </div>
+    
+    <div class="card">
+        <!-- Page Metadata -->
+        {% if page.frontmatter %}
+        <div class="page-metadata mb-3">
+            {% if page.frontmatter.created %}
+            <span class="meta-item">📅 Created: {{ page.frontmatter.created }}</span>
+            {% endif %}
+            {% if page.frontmatter.updated %}
+            <span class="meta-item">🔄 Updated: {{ page.frontmatter.updated }}</span>
+            {% endif %}
+            {% if page.frontmatter.tags %}
+            <span class="meta-item">🏷️ {{ page.frontmatter.tags | join(', ') }}</span>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        <!-- Page Content -->
+        <div class="wiki-content">
+            {{ html_content|safe }}
+        </div>
+    </div>
+</div>
+{% endblock %}

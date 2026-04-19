@@ -21,6 +21,9 @@ wheels/
 installed.cfg
 *.egg
 
+# Environment Variables
+.env
+
 # Virtual Environment
 venv/
 ENV/

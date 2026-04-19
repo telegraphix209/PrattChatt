@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Ingest Result - Gemini LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="result-page">
+    <h1>✅ Ingestion Complete</h1>
+    
+    <div class="card">
+        <h2>Files Created</h2>
+        <ul>
+            {% for file in files_created %}
+            <li>📄 {{ file }}</li>
+            {% endfor %}
+        </ul>
+        
+        {% if contradictions %}
+        <div class="warning-box">
+            <h3>⚠️ Contradictions Found</h3>
+            <ul>
+                {% for contradiction in contradictions %}
+                <li>{{ contradiction }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

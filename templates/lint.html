@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Lint Check - LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="lint-page">
+    <h1 class="mb-4">Wiki Lint Check</h1>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Health Check Prompt</h2>
+        </div>
+        <p class="mb-2">Copy this prompt to your LLM agent to perform a wiki health check:</p>
+        <div class="prompt-display" id="lint-prompt">{{ prompt }}</div>
+        <button class="btn btn-primary" onclick="copyPrompt()">
+            📋 Copy to Clipboard
+        </button>
+        
+        <div class="mt-4">
+            <h3 class="mb-2">What the LLM will check:</h3>
+            <ul>
+                <li><strong>Contradictions</strong> - Conflicting claims between different pages</li>
+                <li><strong>Stale claims</strong> - Information superseded by newer sources</li>
+                <li><strong>Orphan pages</strong> - Pages with no inbound wikilinks</li>
+                <li><strong>Missing pages</strong> - Concepts mentioned but lacking their own page</li>
+                <li><strong>Missing cross-references</strong> - Opportunities to strengthen the wiki graph</li>
+                <li><strong>Data gaps</strong> - Important questions that could be investigated</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2 class="card-title">Why Lint?</h2>
+        </div>
+        <p>Regular linting helps maintain the quality and integrity of your wiki by:</p>
+        <ul class="mt-2">
+            <li>Identifying and resolving contradictions between pages</li>
+            <li>Ensuring all pages are properly cross-referenced</li>
+            <li>Finding orphaned pages that need to be linked</li>
+            <li>Discovering opportunities to create new pages for mentioned concepts</li>
+            <li>Keeping the knowledge base accurate and up-to-date</li>
+        </ul>
+        <p class="mt-2"><strong>Recommendation:</strong> Run a lint check after every 5-10 source ingestions.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyPrompt() {
+    const promptText = document.getElementById('lint-prompt').textContent;
+    navigator.clipboard.writeText(promptText).then(() => {
+        alert('Prompt copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}

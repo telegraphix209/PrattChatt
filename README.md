@@ -10,7 +10,27 @@ Instead of traditional RAG (Retrieval-Augmented Generation) where the LLM redisc
 
 ## Quick Start
 
-### 1. Set up your LLM agent
+### Option 1: Web UI (Recommended)
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Start the web server
+python app.py
+
+# Open your browser to:
+# http://localhost:5000
+```
+
+The web UI provides:
+- 📊 Dashboard with statistics and quick actions
+- 📁 Source management with drag-and-drop upload
+- 📖 Wiki browser with rendered markdown
+- ❓ Query interface for generating LLM prompts
+- 🔍 Lint check for wiki health monitoring
+
+### Option 2: Command Line Interface
 
 Copy the contents of [`AGENTS.md`](AGENTS.md) to your LLM agent's context. This is the schema that tells the LLM how to maintain the wiki.
 

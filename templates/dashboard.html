@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1 class="mb-4">Dashboard</h1>
+    
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.raw_sources }}</div>
+            <div class="stat-label">Raw Sources</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.wiki_pages }}</div>
+            <div class="stat-label">Wiki Pages</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.entities }}</div>
+            <div class="stat-label">Entities</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.concepts }}</div>
+            <div class="stat-label">Concepts</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.sources }}</div>
+            <div class="stat-label">Source Summaries</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.analysis }}</div>
+            <div class="stat-label">Analysis Pages</div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Quick Actions</h2>
+        </div>
+        <div class="quick-actions">
+            <a href="{{ url_for('sources') }}" class="action-card">
+                <div class="action-icon">📤</div>
+                <div class="action-title">Add Source</div>
+                <div class="action-description">Upload a new document to ingest into the wiki</div>
+            </a>
+            <a href="{{ url_for('query') }}" class="action-card">
+                <div class="action-icon">❓</div>
+                <div class="action-title">Query Wiki</div>
+                <div class="action-description">Ask a question and generate an LLM prompt</div>
+            </a>
+            <a href="{{ url_for('wiki_browser') }}" class="action-card">
+                <div class="action-icon">📖</div>
+                <div class="action-title">Browse Wiki</div>
+                <div class="action-description">View and navigate your knowledge base</div>
+            </a>
+            <a href="{{ url_for('lint') }}" class="action-card">
+                <div class="action-icon">🔍</div>
+                <div class="action-title">Lint Check</div>
+                <div class="action-description">Health-check the wiki for issues</div>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Recent Activity</h2>
+        </div>
+        {% if recent_logs %}
+            <div class="log-entries">
+                {% for entry in recent_logs %}
+                <div class="log-entry">
+                    <div class="log-date">{{ entry.split('\n')[0] }}</div>
+                    <div class="log-content">{{ entry.split('\n')[1:] | join(' ') }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center">No activity yet. Start by adding a source!</p>
+        {% endif %}
+    </div>
+    
+    <!-- Wiki Structure Overview -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Wiki Structure</h2>
+        </div>
+        <div class="structure-grid">
+            <div class="structure-item">
+                <h3>📁 Raw Sources</h3>
+                <p>Immutable source documents</p>
+                <ul>
+                    <li>articles/</li>
+                    <li>papers/</li>
+                    <li>data/</li>
+                    <li>assets/</li>
+                </ul>
+            </div>
+            <div class="structure-item">
+                <h3>📖 Wiki</h3>
+                <p>LLM-maintained knowledge base</p>
+                <ul>
+                    <li>entities/ - People, organizations, places</li>
+                    <li>concepts/ - Ideas, theories, methods</li>
+                    <li>sources/ - Source summaries</li>
+                    <li>analysis/ - Synthesis and deep-dives</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

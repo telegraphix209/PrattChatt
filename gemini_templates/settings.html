@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Gemini LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+    <h1>⚙️ Settings</h1>
+    
+    <div class="card">
+        <h2>API Key Configuration</h2>
+        <p class="mb-3">Current Status: {% if has_key %}<span class="status-connected">✓ Configured</span>{% else %}<span class="status-disconnected">✗ Not Configured</span>{% endif %}</p>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="api_key" class="form-label">New API Key (leave blank to remove)</label>
+                <input type="password" id="api_key" name="api_key" class="form-input" placeholder="AIzaSy...">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Update API Key</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

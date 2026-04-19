@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Wiki Browser - LLM Wiki{% endblock %}
+
+{% block content %}
+<div class="wiki-browser">
+    <h1 class="mb-4">Wiki Browser</h1>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Browse by Category</h2>
+        </div>
+        
+        <!-- Entities -->
+        {% if pages.entities %}
+        <div class="category-section">
+            <h3 class="tree-category">📌 Entities ({{ pages.entities|length }})</h3>
+            <ul class="tree-view">
+                {% for page in pages.entities %}
+                <li class="tree-item">
+                    <a href="{{ url_for('wiki_page', filename=page.path) }}" class="tree-link">
+                        {{ page.name }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <!-- Concepts -->
+        {% if pages.concepts %}
+        <div class="category-section">
+            <h3 class="tree-category">💡 Concepts ({{ pages.concepts|length }})</h3>
+            <ul class="tree-view">
+                {% for page in pages.concepts %}
+                <li class="tree-item">
+                    <a href="{{ url_for('wiki_page', filename=page.path) }}" class="tree-link">
+                        {{ page.name }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <!-- Sources -->
+        {% if pages.sources %}
+        <div class="category-section">
+            <h3 class="tree-category">📄 Source Summaries ({{ pages.sources|length }})</h3>
+            <ul class="tree-view">
+                {% for page in pages.sources %}
+                <li class="tree-item">
+                    <a href="{{ url_for('wiki_page', filename=page.path) }}" class="tree-link">
+                        {{ page.name }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <!-- Analysis -->
+        {% if pages.analysis %}
+        <div class="category-section">
+            <h3 class="tree-category">🔬 Analysis ({{ pages.analysis|length }})</h3>
+            <ul class="tree-view">
+                {% for page in pages.analysis %}
+                <li class="tree-item">
+                    <a href="{{ url_for('wiki_page', filename=page.path) }}" class="tree-link">
+                        {{ page.name }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        {% if not pages.entities and not pages.concepts and not pages.sources and not pages.analysis %}
+        <p class="text-center">No wiki pages yet. Ingest a source to create pages!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
