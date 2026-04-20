@@ -2,5 +2,5 @@ Flask==3.0.0
 Markdown==3.5.1
 PyYAML==6.0.1
 python-slugify==8.0.1
-google-generativeai==0.3.2
+google-genai==1.73.1
 python-dotenv==1.0.0

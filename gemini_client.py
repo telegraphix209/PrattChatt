@@ -9,7 +9,8 @@ and query workflows following the AGENTS.md schema and persona guidelines.
 import os
 import re
 import json
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -25,8 +26,8 @@ class GeminiWikiAgent:
             api_key: Google Gemini API key
             wiki_root: Path to the wiki root directory
         """
-        genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel('gemini-pro')
+        self.client = genai.Client(api_key=api_key)
+        self.model = 'gemini-2.0-flash-lite'
         self.wiki_root = Path(wiki_root)
         self.agents_md = self.wiki_root / "AGENTS.md"
         
@@ -39,7 +40,10 @@ class GeminiWikiAgent:
     def test_api_key(self) -> bool:
         """Test if the API key is valid."""
         try:
-            response = self.model.generate_content("Test")
+            response = self.client.models.generate_content(
+                model=self.model,
+                contents="Test"
+            )
             return response.text is not None
         except Exception as e:
             print(f"API key test failed: {e}")
@@ -67,7 +71,10 @@ class GeminiWikiAgent:
         
         # Send to Gemini
         print("Sending to Gemini for analysis...")
-        response = self.model.generate_content(prompt)
+        response = self.client.models.generate_content(
+            model=self.model,
+            contents=prompt
+        )
         
         # Parse response
         result = self._parse_json_response(response.text)
@@ -96,7 +103,10 @@ class GeminiWikiAgent:
         
         # Send to Gemini
         print("Sending query to Gemini...")
-        response = self.model.generate_content(prompt)
+        response = self.client.models.generate_content(
+            model=self.model,
+            contents=prompt
+        )
         
         # Parse response
         result = self._parse_json_response(response.text)
